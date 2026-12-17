@@ -1,0 +1,183 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/v0.4.schema.json
+version: v0.4
+project:
+  name: "A $249/200$ rounding bound for ring loading"
+  description: >-
+    Given nonnegative real pairs $(u_i,v_i)$ with $u_i+v_i\le 1$, one can choose
+    $z_i\in\{v_i,-u_i\}$ so that the two sides of every cut have sums differing
+    by at most $249/200$ in absolute value. Thus the constant in problem 95a
+    satisfies $C_{95}\le 249/200$. On a cycle, every fractional routing can be
+    rounded to a single arc per demand with an increase of at most $(249/200)D$
+    on each edge, where $D$ bounds the demand sizes. The formalization includes
+    the reduction from the routing problem to the sequence estimate.
+  authors:
+    - "Jiarui Xu"
+  responsible_maintainers:
+    - "Jiarui Xu"
+  license: MIT
+
+classification:
+  arxiv: [math.CO, math.OC]
+  msc2020: ["05C21", "90C27"]
+
+sources:
+  - title: "A $249/200$ rounding bound for ring loading"
+    id: "https://github.com/kryptonite309/ring-loading-249-200/blob/1afd7f6fb730e2bd20ca6e2954052c04d800def7/paper/paper.pdf"
+    authors: ["Jiarui Xu"]
+    type: paper
+    location: "Theorem 1 and Corollary 2, Section 1"
+    relationship: formalizes
+    author_endorsement: participated
+    note: >-
+      The working paper and proof appeared together. We include the
+      original proof here with a new, self-contained comparison interface.
+      The sequence claim is normalized to total demand at most one per
+      pair. The edgewise claim keeps the original scale. Neither assertion
+      assumes an optimal fractional routing or a finite grid of demands.
+  - title: "A winding argument for ring loading"
+    id: "https://github.com/kryptonite309/ring-loading-459-368/tree/6ff2b3e7576f5117ea0c0bcc286e271b70d396a6"
+    authors: ["Jiarui Xu"]
+    type: paper
+    relationship: adapts
+    author_endorsement: participated
+    note: >-
+      This earlier working version proves $459/368$ at $Q=92$. The present
+      proof uses $Q=50$ and a marking radius of $42$. It separates the
+      period of the lift from the descent threshold and uses an intermediate
+      real label to switch tests. The improvement is $21/9200$.
+  - title: 'An upper bound of $L^*+5D/4$ for the ring loading problem'
+    id: "https://arxiv.org/abs/2612.08877v1"
+    authors: ["Francisco Unda"]
+    type: paper
+    location: "Sections 2–4"
+    relationship: background
+    note: "The strip method is part of the background to the two-reference construction."
+  - title: 'An Upper Bound Below $L^* + \tfrac{5}{4}D$ for the Ring Loading Problem'
+    authors: ["Jing Qian"]
+    id: "https://github.com/Civitasmass/ring-loading-19999-16000/blob/0e56915bec39fc3b897e75741e1ed1579b70dfee/paper/ring_loading.tex"
+    type: paper
+    location: "Theorem 1.1 and Sections 2–7"
+    relationship: adapts
+    author_endorsement: other
+    note: >-
+      No endorsement by Qian is claimed. His bound is $19999/16000$.
+      The proof here adapts the
+      normalization, reference paths, lifting and odd-cycle arguments.
+      It uses different parameters and replaces the final obstruction
+      with a winding argument.
+  - title: "Schrijver–Seymour–Winkler ring loading constant"
+    id: "https://teorth.github.io/optimizationproblems/constants/95a.html"
+    type: other
+    location: "Problem 95a, description of the constant"
+    relationship: background
+    note: "Specifies the signed-sequence problem and its relation to ring loading."
+  - title: "The ring loading problem"
+    authors: ["Alexander Schrijver", "Paul Seymour", "Peter Winkler"]
+    id: "https://doi.org/10.1137/S0895480195294994"
+    type: paper
+    location: "SIAM Journal on Discrete Mathematics 11 (1998), 1–14"
+    relationship: background
+    note: >-
+      The cycle model and the reduction by uncrossing split demands motivate
+      the second theorem. The reduction is proved in C95/Routing.lean.
+  - title: "A note on the ring loading problem"
+    authors: ["Martin Skutella"]
+    id: "https://doi.org/10.1137/14099588X"
+    type: paper
+    relationship: background
+    note: "Earlier bounds for the same sequence and cycle problems."
+  - title: "An improved upper bound for the ring loading problem"
+    authors: ["Karl Däubel"]
+    id: "https://doi.org/10.1137/20M1319395"
+    type: paper
+    relationship: background
+    note: "Earlier upper estimate for the signed-sequence problem."
+
+related_formalizations:
+  - id: "https://arxiv.org/abs/2612.08877v1"
+    relationship: other
+    note: >-
+      Francisco Unda reports a Lean proof of the $5/4$ estimate on page 3.
+      This is mathematical background. We did not import a Lean project
+      from Unda. Our direct source for the inherited code is Qian.
+  - id: "https://github.com/aliuyar1234/verified-math-bounds/tree/main/133-ring-loading-constant"
+    relationship: other
+    note: >-
+      Ali Uyar's separate formalization of the $5/4$ bound is cited
+      for comparison in the paper. It is not a software dependency.
+  - id: "https://github.com/kryptonite309/ring-loading-249-200/tree/1afd7f6fb730e2bd20ca6e2954052c04d800def7/replay/proof"
+    relationship: other
+    note: >-
+      This is the same substantive development. All Lean files in this
+      directory are included at the submitted root or under C95.
+      The comparison interface, documentation and Lake targets are new.
+  - id: "https://github.com/kryptonite309/ring-loading-459-368/tree/6ff2b3e7576f5117ea0c0bcc286e271b70d396a6"
+    relationship: builds-on
+    note: "Earlier proof of a weaker bound by the same project."
+  - id: "https://github.com/Civitasmass/ring-loading-19999-16000/tree/0e56915bec39fc3b897e75741e1ed1579b70dfee"
+    relationship: adapts
+    note: >-
+      Jing Qian's Lean development (PALOMAR-2026-12-15-000068 v1) supplies the initial reductions and
+      several path lemmas. Its MIT notice is retained in LICENSE. The
+      parameter choices, later argument and edgewise reduction can be
+      inspected in C95/Defs.lean, C95/TurnFinal.lean and C95/Routing.lean.
+
+status:
+  scope: >-
+    Both results are unconditional for finite inputs and real demands.
+    Every cut is checked for a single choice vector. The sequence
+    theorem includes the empty input. The cycle theorem permits coincident
+    endpoints of different demands, arbitrary feasible initial splits,
+    zero demand sizes and $D=0$. Each demand has two distinct endpoints
+    in increasing order. The two deliberate proof holes in Challenge.lean
+    are confined to the statement file. All proof counts below refer to
+    Solution.lean and its dependencies.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: ring_loading_249_200
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      literature_dependencies: []
+    - declaration: ring_loads_249_200
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: agent
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Under Jiarui Xu's direction, AI agents developed the mathematical
+        argument, selected parameters, adapted Jing Qian's Lean sources,
+        wrote additional proofs, checked arithmetic and prepared the
+        comparison interface. The proof environment uses Lean 4.36.0
+        and the pinned Mathlib revision.
+  notes: >-
+    The model identifier is from the Codex records for proof development,
+    formalization, verification and drafting. The working paper also
+    acknowledges ChatGPT. The Codex records do not establish the model
+    used in any separate ChatGPT session.
+
+fidelity:
+  divergences: >-
+    In problem 95a the terms are numbered from one. The cut after the first
+    $k$ terms uses indices below $k$ in Lean. We include both endpoint cuts
+    and allow $m=0$ as well as $m\ge 1$. The constant is an admissible upper
+    bound. No equality with the infimum, optimality of the bound, or
+    computational efficiency of rounding is asserted.
+
+review:
+  status: agent-reviewed
+  notes: >-
+    Jiarui Xu checked the information and references in the 95a catalogue
+    submission. AI agents reviewed the reasoning and ran the local proof
+    checks. No step-by-step human verification of the proof or independent
+    third-party replication is claimed.
